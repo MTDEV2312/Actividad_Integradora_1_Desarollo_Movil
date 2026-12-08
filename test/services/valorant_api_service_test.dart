@@ -64,4 +64,26 @@ void main() {
       expect(agents[1].role?.displayName, 'Centinela');
     },
   );
+
+  test(
+    'lanza una excepción cuando la API responde con un código HTTP distinto de 200',
+    () async {
+      final mockClient = MockClient(
+        (_) async => http.Response('{"status": 500}', 500),
+      );
+
+      final service = ValorantApiService(client: mockClient);
+
+      await expectLater(
+        service.getAgents(),
+        throwsA(
+          isA<Exception>().having(
+            (e) => e.toString(),
+            'message',
+            contains('500'),
+          ),
+        ),
+      );
+    },
+  );
 }
