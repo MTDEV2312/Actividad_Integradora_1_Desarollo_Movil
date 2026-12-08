@@ -39,6 +39,29 @@ class _PendingValorantApiService extends ValorantApiService {
   Future<List<Agent>> getAgents() => Completer<List<Agent>>().future;
 }
 
+class _FlakyValorantApiService extends ValorantApiService {
+  int _calls = 0;
+
+  @override
+  Future<List<Agent>> getAgents() async {
+    _calls++;
+    if (_calls == 1) {
+      throw const ValorantApiException('No se pudo conectar con Valorant-API.');
+    }
+    return const [
+      Agent(
+        uuid: 'add6443a-41bd-e414-f6ad-e58d267f4e95',
+        displayName: 'Jett',
+        description: 'Agente ágil de Corea del Sur.',
+        displayIcon: null,
+        fullPortrait: null,
+        role: AgentRole(displayName: 'Duelista'),
+        isPlayableCharacter: true,
+      ),
+    ];
+  }
+}
+
 void main() {
   testWidgets(
     'muestra el encabezado de ValorantDex y una tarjeta por agente con su nombre y rol en grilla de 2 columnas',
@@ -89,6 +112,34 @@ void main() {
         find.text('La solicitud a la API está en curso.'),
         findsOneWidget,
       );
+    },
+  );
+
+  testWidgets(
+    'muestra el error de conexión con botón REINTENTAR y carga el catálogo al reintentar con éxito',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.darkTheme,
+          home: CatalogScreen(apiService: _FlakyValorantApiService()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('ERROR DE CONEXIÓN'), findsOneWidget);
+      expect(find.text('No se pudieron cargar los agentes.'), findsOneWidget);
+      expect(
+        find.text('Comprueba tu conexión e inténtalo de nuevo.'),
+        findsOneWidget,
+      );
+      expect(find.text('REINTENTAR'), findsOneWidget);
+
+      await tester.tap(find.text('REINTENTAR'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('JETT'), findsOneWidget);
+      expect(find.text('DUELISTA'), findsOneWidget);
+      expect(find.text('REINTENTAR'), findsNothing);
     },
   );
 }

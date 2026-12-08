@@ -17,13 +17,20 @@ class CatalogScreen extends StatefulWidget {
 
 class _CatalogScreenState extends State<CatalogScreen> {
   late final ValorantApiService _apiService;
-  late final Future<List<Agent>> _agentsFuture;
+  late Future<List<Agent>> _agentsFuture;
 
   @override
   void initState() {
     super.initState();
     _apiService = widget.apiService ?? ValorantApiService();
     _agentsFuture = _apiService.getAgents();
+  }
+
+  /// Vuelve a solicitar la lista de agentes tras un error de conexión.
+  void _retryLoadAgents() {
+    setState(() {
+      _agentsFuture = _apiService.getAgents();
+    });
   }
 
   @override
@@ -77,6 +84,19 @@ class _CatalogScreenState extends State<CatalogScreen> {
                           title: 'Cargando agentes...',
                           subtitle: 'La solicitud a la API está en curso.',
                           showLoader: true,
+                        ),
+                      );
+                    }
+                    if (snapshot.hasError) {
+                      return Align(
+                        alignment: Alignment.topCenter,
+                        child: StateFeedbackCard(
+                          tag: 'ERROR DE CONEXIÓN',
+                          title: 'No se pudieron cargar los agentes.',
+                          subtitle:
+                              'Comprueba tu conexión e inténtalo de nuevo.',
+                          actionLabel: 'REINTENTAR',
+                          onAction: _retryLoadAgents,
                         ),
                       );
                     }

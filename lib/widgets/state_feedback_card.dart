@@ -9,12 +9,16 @@ class StateFeedbackCard extends StatelessWidget {
     required this.title,
     required this.subtitle,
     this.showLoader = false,
+    this.actionLabel,
+    this.onAction,
   });
 
   final String tag;
   final String title;
   final String subtitle;
   final bool showLoader;
+  final String? actionLabel;
+  final VoidCallback? onAction;
 
   @override
   Widget build(BuildContext context) {
@@ -69,6 +73,31 @@ class StateFeedbackCard extends StatelessWidget {
               color: AppColors.mutedText,
             ),
           ),
+          if (actionLabel != null && onAction != null) ...[
+            const SizedBox(height: 10),
+            ElevatedButton(
+              onPressed: onAction,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.valorantRed,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 9,
+                ),
+                minimumSize: Size.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                textStyle: const TextStyle(
+                  fontFamily: 'Inter',
+                  fontWeight: FontWeight.w600,
+                  fontSize: 10,
+                ),
+              ),
+              child: Text(actionLabel!),
+            ),
+          ],
         ],
       ),
     );
