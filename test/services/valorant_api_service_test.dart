@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -83,6 +84,45 @@ void main() {
             contains('500'),
           ),
         ),
+      );
+    },
+  );
+
+  test(
+    'lanza una excepción controlada ante errores de red, timeout o JSON inesperado',
+    () async {
+      final networkErrorService = ValorantApiService(
+        client: MockClient((_) async => throw http.ClientException('Sin red')),
+      );
+      await expectLater(
+        networkErrorService.getAgents(),
+        throwsA(isA<ValorantApiException>()),
+      );
+
+      final timeoutService = ValorantApiService(
+        client: MockClient((_) async => throw TimeoutException('Timeout')),
+      );
+      await expectLater(
+        timeoutService.getAgents(),
+        throwsA(isA<ValorantApiException>()),
+      );
+
+      final malformedJsonService = ValorantApiService(
+        client: MockClient((_) async => http.Response('{invalido', 200)),
+      );
+      await expectLater(
+        malformedJsonService.getAgents(),
+        throwsA(isA<ValorantApiException>()),
+      );
+
+      final unexpectedShapeService = ValorantApiService(
+        client: MockClient(
+          (_) async => http.Response('{"status": 200, "data": "no-es-lista"}', 200),
+        ),
+      );
+      await expectLater(
+        unexpectedShapeService.getAgents(),
+        throwsA(isA<ValorantApiException>()),
       );
     },
   );
