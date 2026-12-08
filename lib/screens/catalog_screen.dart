@@ -1,0 +1,97 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:valorant_dex/models/agent.dart';
+import 'package:valorant_dex/services/valorant_api_service.dart';
+import 'package:valorant_dex/utils/app_theme.dart';
+import 'package:valorant_dex/widgets/agent_card.dart';
+
+/// Displays the ValorantDex catalog of playable agents in a 2-column grid.
+class CatalogScreen extends StatefulWidget {
+  const CatalogScreen({super.key, this.apiService});
+
+  final ValorantApiService? apiService;
+
+  @override
+  State<CatalogScreen> createState() => _CatalogScreenState();
+}
+
+class _CatalogScreenState extends State<CatalogScreen> {
+  late final ValorantApiService _apiService;
+  late final Future<List<Agent>> _agentsFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _apiService = widget.apiService ?? ValorantApiService();
+    _agentsFuture = _apiService.getAgents();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 28, 24, 18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'VALORANTDEX',
+                style: TextStyle(
+                  fontFamily: 'BarlowCondensed',
+                  fontWeight: FontWeight.w700,
+                  fontSize: 14,
+                  color: AppColors.lightText,
+                ),
+              ),
+              const SizedBox(height: 5),
+              const Text(
+                'AGENTES',
+                style: TextStyle(
+                  fontFamily: 'BarlowCondensed',
+                  fontWeight: FontWeight.w700,
+                  fontSize: 30,
+                  color: AppColors.lightText,
+                ),
+              ),
+              const SizedBox(height: 5),
+              const Text(
+                'Encuentra el agente que se adapta a tu estilo.',
+                style: TextStyle(
+                  fontFamily: 'Inter',
+                  fontWeight: FontWeight.w400,
+                  fontSize: 12,
+                  color: AppColors.mutedText,
+                ),
+              ),
+              const SizedBox(height: 16),
+              Expanded(
+                child: FutureBuilder<List<Agent>>(
+                  future: _agentsFuture,
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
+                    final agents = snapshot.data ?? const <Agent>[];
+                    return GridView.builder(
+                      itemCount: agents.length,
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            crossAxisSpacing: 10,
+                            mainAxisSpacing: 10,
+                            childAspectRatio: 0.9,
+                          ),
+                      itemBuilder: (context, index) {
+                        return AgentCard(agent: agents[index]);
+                      },
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
