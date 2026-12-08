@@ -39,4 +39,26 @@ void main() {
       'https://media.valorant-api.com/agents/roles/duelist/displayicon.png',
     );
   });
+
+  test('tolera rol, descripción e imagen nulos al parsear JSON', () {
+    final json = <String, dynamic>{
+      'uuid': '320b2a48-4d9b-a075-30f1-1f93a9b638fa',
+      'displayName': 'Sova',
+      'description': null,
+      'displayIcon': null,
+      'fullPortrait': null,
+      'role': null,
+      'isPlayableCharacter': true,
+    };
+
+    final agent = Agent.fromJson(json);
+
+    expect(agent.uuid, '320b2a48-4d9b-a075-30f1-1f93a9b638fa');
+    expect(agent.displayName, 'Sova');
+    expect(agent.description, '');
+    expect(agent.displayIcon, isNull);
+    expect(agent.fullPortrait, isNull);
+    expect(agent.role, isNull);
+    expect(agent.isPlayableCharacter, isTrue);
+  });
 }
