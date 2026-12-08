@@ -1,6 +1,6 @@
 import 'package:valorant_dex/models/agent_role.dart';
 
-/// Represents a playable VALORANT agent returned by Valorant-API.
+/// Representa un agente jugable de VALORANT obtenido desde Valorant-API.
 class Agent {
   const Agent({
     required this.uuid,

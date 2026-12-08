@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:valorant_dex/models/agent.dart';
 
-/// Client for fetching VALORANT agent data from Valorant-API.
+/// Cliente encargado de obtener los datos de agentes desde Valorant-API.
 class ValorantApiService {
   ValorantApiService({http.Client? client}) : _client = client ?? http.Client();
 
@@ -11,7 +11,7 @@ class ValorantApiService {
 
   final http.Client _client;
 
-  /// Fetches playable agents localized in Spanish (`es-MX`).
+  /// Obtiene la lista de agentes jugables en español (`es-MX`).
   Future<List<Agent>> getAgents() async {
     final uri = Uri.parse(
       '$_baseUrl/agents?language=es-MX&isPlayableCharacter=true',

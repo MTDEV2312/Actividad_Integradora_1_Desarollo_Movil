@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Figma design.
+/// Tokens centrales de color basados en el diseño de Figma de ValorantDex.
 class AppColors {
   AppColors._();
 
@@ -12,7 +12,7 @@ class AppColors {
   static const Color mutedText = Color(0xFFA6B0BA);
 }
 
-/// Application theme.
+/// Definiciones de tema global para ValorantDex.
 class AppTheme {
   AppTheme._();
 

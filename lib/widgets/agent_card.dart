@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:valorant_dex/models/agent.dart';
 import 'package:valorant_dex/utils/app_theme.dart';
 
-/// Reusable card displaying an agent's portrait, name, and tactical role.
+/// Tarjeta reutilizable que muestra el retrato, nombre y rol de un agente.
 class AgentCard extends StatelessWidget {
   const AgentCard({super.key, required this.agent});
 

@@ -1,4 +1,4 @@
-/// Represents the tactical role assigned to a VALORANT agent.
+/// Representa el rol táctico asignado a un agente de VALORANT.
 class AgentRole {
   const AgentRole({
     required this.displayName,

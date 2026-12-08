@@ -4,7 +4,7 @@ import 'package:valorant_dex/services/valorant_api_service.dart';
 import 'package:valorant_dex/utils/app_theme.dart';
 import 'package:valorant_dex/widgets/agent_card.dart';
 
-/// Displays the ValorantDex catalog of playable agents in a 2-column grid.
+/// Pantalla que muestra el catálogo de agentes jugables en una grilla de 2 columnas.
 class CatalogScreen extends StatefulWidget {
   const CatalogScreen({super.key, this.apiService});
 
