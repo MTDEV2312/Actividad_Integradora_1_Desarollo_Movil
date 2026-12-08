@@ -1,0 +1,35 @@
+import 'package:valorant_dex/models/agent_role.dart';
+
+/// Represents a playable VALORANT agent returned by Valorant-API.
+class Agent {
+  const Agent({
+    required this.uuid,
+    required this.displayName,
+    required this.description,
+    this.displayIcon,
+    this.fullPortrait,
+    this.role,
+    required this.isPlayableCharacter,
+  });
+
+  final String uuid;
+  final String displayName;
+  final String description;
+  final String? displayIcon;
+  final String? fullPortrait;
+  final AgentRole? role;
+  final bool isPlayableCharacter;
+
+  factory Agent.fromJson(Map<String, dynamic> json) {
+    final roleJson = json['role'] as Map<String, dynamic>?;
+    return Agent(
+      uuid: json['uuid'] as String? ?? '',
+      displayName: json['displayName'] as String? ?? '',
+      description: json['description'] as String? ?? '',
+      displayIcon: json['displayIcon'] as String?,
+      fullPortrait: json['fullPortrait'] as String?,
+      role: roleJson != null ? AgentRole.fromJson(roleJson) : null,
+      isPlayableCharacter: json['isPlayableCharacter'] as bool? ?? false,
+    );
+  }
+}
