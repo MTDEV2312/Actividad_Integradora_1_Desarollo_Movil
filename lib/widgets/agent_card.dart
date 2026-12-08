@@ -11,7 +11,7 @@ class AgentCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final imageUrl = _resolveImageUrl();
-    final roleLabel = (agent.role?.displayName ?? 'Sin rol').toUpperCase();
+    final roleLabel = _resolveRoleLabel();
 
     return Container(
       decoration: BoxDecoration(
@@ -69,13 +69,23 @@ class AgentCard extends StatelessWidget {
   }
 
   String? _resolveImageUrl() {
-    if (agent.displayIcon != null && agent.displayIcon!.isNotEmpty) {
-      return agent.displayIcon;
+    final icon = agent.displayIcon?.trim();
+    if (icon != null && icon.isNotEmpty) {
+      return icon;
     }
-    if (agent.fullPortrait != null && agent.fullPortrait!.isNotEmpty) {
-      return agent.fullPortrait;
+    final portrait = agent.fullPortrait?.trim();
+    if (portrait != null && portrait.isNotEmpty) {
+      return portrait;
     }
     return null;
+  }
+
+  String _resolveRoleLabel() {
+    final roleName = agent.role?.displayName.trim();
+    if (roleName != null && roleName.isNotEmpty) {
+      return roleName.toUpperCase();
+    }
+    return 'SIN ROL';
   }
 
   Widget _buildInitialFallback() {

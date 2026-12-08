@@ -1,30 +1,35 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:valorant_dex/main.dart';
+import 'package:valorant_dex/models/agent.dart';
+import 'package:valorant_dex/models/agent_role.dart';
+import 'package:valorant_dex/services/valorant_api_service.dart';
+
+/// Servicio simulado para probar el arranque de la aplicación sin red.
+class _FakeApiService extends ValorantApiService {
+  @override
+  Future<List<Agent>> getAgents() async {
+    return const [
+      Agent(
+        uuid: 'add6443a-41bd-e414-f6ad-e58d267f4e95',
+        displayName: 'Jett',
+        description: 'Agente ágil de Corea del Sur.',
+        displayIcon: null,
+        fullPortrait: null,
+        role: AgentRole(displayName: 'Duelista'),
+        isPlayableCharacter: true,
+      ),
+    ];
+  }
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('ValorantDexApp inicia mostrando el catálogo de agentes', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(ValorantDexApp(apiService: _FakeApiService()));
+    await tester.pumpAndSettle();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('VALORANTDEX'), findsOneWidget);
+    expect(find.text('AGENTES'), findsOneWidget);
   });
 }
