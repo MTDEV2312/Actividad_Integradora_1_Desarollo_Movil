@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:valorant_dex/models/agent.dart';
@@ -32,6 +34,11 @@ class _FakeValorantApiService extends ValorantApiService {
   }
 }
 
+class _PendingValorantApiService extends ValorantApiService {
+  @override
+  Future<List<Agent>> getAgents() => Completer<List<Agent>>().future;
+}
+
 void main() {
   testWidgets(
     'muestra el encabezado de ValorantDex y una tarjeta por agente con su nombre y rol en grilla de 2 columnas',
@@ -61,6 +68,27 @@ void main() {
       final delegate =
           grid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount;
       expect(delegate.crossAxisCount, 2);
+    },
+  );
+
+  testWidgets(
+    'muestra el estado de carga táctico con "Cargando agentes..." mientras la petición está en curso',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.darkTheme,
+          home: CatalogScreen(apiService: _PendingValorantApiService()),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.text('CARGANDO'), findsOneWidget);
+      expect(find.text('Cargando agentes...'), findsOneWidget);
+      expect(
+        find.text('La solicitud a la API está en curso.'),
+        findsOneWidget,
+      );
     },
   );
 }

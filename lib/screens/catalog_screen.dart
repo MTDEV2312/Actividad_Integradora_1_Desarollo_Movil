@@ -3,6 +3,7 @@ import 'package:valorant_dex/models/agent.dart';
 import 'package:valorant_dex/services/valorant_api_service.dart';
 import 'package:valorant_dex/utils/app_theme.dart';
 import 'package:valorant_dex/widgets/agent_card.dart';
+import 'package:valorant_dex/widgets/state_feedback_card.dart';
 
 /// Pantalla que muestra el catálogo de agentes jugables en una grilla de 2 columnas.
 class CatalogScreen extends StatefulWidget {
@@ -69,7 +70,15 @@ class _CatalogScreenState extends State<CatalogScreen> {
                   future: _agentsFuture,
                   builder: (context, snapshot) {
                     if (snapshot.connectionState == ConnectionState.waiting) {
-                      return const Center(child: CircularProgressIndicator());
+                      return const Align(
+                        alignment: Alignment.topCenter,
+                        child: StateFeedbackCard(
+                          tag: 'CARGANDO',
+                          title: 'Cargando agentes...',
+                          subtitle: 'La solicitud a la API está en curso.',
+                          showLoader: true,
+                        ),
+                      );
                     }
                     final agents = snapshot.data ?? const <Agent>[];
                     return GridView.builder(
