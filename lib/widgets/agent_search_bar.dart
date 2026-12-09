@@ -7,12 +7,16 @@ class AgentSearchBar extends StatelessWidget {
     super.key,
     required this.formKey,
     required this.controller,
+    required this.hasActiveFilter,
     required this.onSubmit,
+    required this.onClear,
   });
 
   final GlobalKey<FormState> formKey;
   final TextEditingController controller;
+  final bool hasActiveFilter;
   final VoidCallback onSubmit;
+  final VoidCallback onClear;
 
   @override
   Widget build(BuildContext context) {
@@ -58,11 +62,29 @@ class AgentSearchBar extends StatelessWidget {
             size: 18,
             color: AppColors.mutedText,
           ),
-          suffixIcon: IconButton(
-            icon: const Icon(Icons.arrow_forward, size: 18),
-            color: AppColors.valorantRed,
-            tooltip: 'Buscar',
-            onPressed: onSubmit,
+          suffixIcon: ValueListenableBuilder<TextEditingValue>(
+            valueListenable: controller,
+            builder: (context, value, _) {
+              final showClear = value.text.isNotEmpty || hasActiveFilter;
+              return Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (showClear)
+                    IconButton(
+                      icon: const Icon(Icons.close, size: 18),
+                      color: AppColors.mutedText,
+                      tooltip: 'Limpiar búsqueda',
+                      onPressed: onClear,
+                    ),
+                  IconButton(
+                    icon: const Icon(Icons.arrow_forward, size: 18),
+                    color: AppColors.valorantRed,
+                    tooltip: 'Buscar',
+                    onPressed: onSubmit,
+                  ),
+                ],
+              );
+            },
           ),
           errorStyle: const TextStyle(
             fontFamily: 'Inter',

@@ -47,6 +47,15 @@ class _CatalogScreenState extends State<CatalogScreen> {
     });
   }
 
+  /// Limpia el campo de búsqueda, su validación y restaura el catálogo.
+  void _clearSearch() {
+    _searchController.clear();
+    _searchFormKey.currentState?.reset();
+    setState(() {
+      _searchQuery = '';
+    });
+  }
+
   /// Filtra la lista cargada de agentes según la búsqueda activa.
   List<Agent> _filterAgents(List<Agent> agents) {
     if (_searchQuery.isEmpty) {
@@ -106,7 +115,9 @@ class _CatalogScreenState extends State<CatalogScreen> {
               AgentSearchBar(
                 formKey: _searchFormKey,
                 controller: _searchController,
+                hasActiveFilter: _searchQuery.isNotEmpty,
                 onSubmit: _submitSearch,
+                onClear: _clearSearch,
               ),
               const SizedBox(height: 16),
               Expanded(
@@ -150,6 +161,17 @@ class _CatalogScreenState extends State<CatalogScreen> {
                       );
                     }
                     final visibleAgents = _filterAgents(agents);
+                    if (visibleAgents.isEmpty) {
+                      return const Align(
+                        alignment: Alignment.topCenter,
+                        child: StateFeedbackCard(
+                          tag: 'SIN RESULTADOS',
+                          title: 'No se encontraron agentes.',
+                          subtitle:
+                              'Intenta con otro nombre o limpia la búsqueda.',
+                        ),
+                      );
+                    }
                     return GridView.builder(
                       itemCount: visibleAgents.length,
                       gridDelegate:

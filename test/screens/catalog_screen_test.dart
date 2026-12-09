@@ -269,4 +269,48 @@ void main() {
       expect(apiService.calls, 1);
     },
   );
+
+  testWidgets(
+    'muestra estado vacío cuando no hay coincidencias y restaura todos los agentes al limpiar el buscador',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.darkTheme,
+          home: CatalogScreen(apiService: _FakeValorantApiService()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextFormField), 'zzz');
+      await tester.tap(find.byTooltip('Buscar'));
+      await tester.pump();
+
+      expect(find.text('SIN RESULTADOS'), findsOneWidget);
+      expect(find.text('No se encontraron agentes.'), findsOneWidget);
+      expect(
+        find.text('Intenta con otro nombre o limpia la búsqueda.'),
+        findsOneWidget,
+      );
+      expect(find.byType(GridView), findsNothing);
+
+      await tester.tap(find.byTooltip('Limpiar búsqueda'));
+      await tester.pump();
+
+      expect(find.text('JETT'), findsOneWidget);
+      expect(find.text('SAGE'), findsOneWidget);
+      expect(find.text('SIN RESULTADOS'), findsNothing);
+
+      final field = tester.widget<TextFormField>(find.byType(TextFormField));
+      expect(field.controller?.text, '');
+
+      await tester.enterText(find.byType(TextFormField), 'j');
+      await tester.tap(find.byTooltip('Buscar'));
+      await tester.pump();
+      expect(find.text('Ingresa al menos 2 caracteres.'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Limpiar búsqueda'));
+      await tester.pump();
+      expect(find.text('Ingresa al menos 2 caracteres.'), findsNothing);
+    },
+  );
 }
