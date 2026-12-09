@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:valorant_dex/models/agent.dart';
+import 'package:valorant_dex/screens/agent_detail_screen.dart';
 import 'package:valorant_dex/services/valorant_api_service.dart';
 import 'package:valorant_dex/utils/app_theme.dart';
 import 'package:valorant_dex/widgets/agent_card.dart';
@@ -122,7 +123,17 @@ class _CatalogScreenState extends State<CatalogScreen> {
                             childAspectRatio: 0.9,
                           ),
                       itemBuilder: (context, index) {
-                        return AgentCard(agent: agents[index]);
+                        final agent = agents[index];
+                        return AgentCard(
+                          agent: agent,
+                          onTap: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => AgentDetailScreen(agent: agent),
+                              ),
+                            );
+                          },
+                        );
                       },
                     );
                   },

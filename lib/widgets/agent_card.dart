@@ -4,22 +4,25 @@ import 'package:valorant_dex/utils/app_theme.dart';
 
 /// Tarjeta reutilizable que muestra el retrato, nombre y rol de un agente.
 class AgentCard extends StatelessWidget {
-  const AgentCard({super.key, required this.agent});
+  const AgentCard({super.key, required this.agent, this.onTap});
 
   final Agent agent;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final imageUrl = _resolveImageUrl();
     final roleLabel = _resolveRoleLabel();
 
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(9),
-      ),
-      padding: const EdgeInsets.all(8),
-      child: Column(
+    return Material(
+      color: AppColors.surface,
+      borderRadius: BorderRadius.circular(9),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(8),
+          child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
@@ -64,6 +67,8 @@ class AgentCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
+        ),
       ),
     );
   }

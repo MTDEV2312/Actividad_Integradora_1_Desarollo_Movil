@@ -3,14 +3,18 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:valorant_dex/models/agent.dart';
+import 'package:valorant_dex/models/agent_ability.dart';
 import 'package:valorant_dex/models/agent_role.dart';
 import 'package:valorant_dex/screens/catalog_screen.dart';
 import 'package:valorant_dex/services/valorant_api_service.dart';
 import 'package:valorant_dex/utils/app_theme.dart';
 
 class _FakeValorantApiService extends ValorantApiService {
+  int calls = 0;
+
   @override
   Future<List<Agent>> getAgents() async {
+    calls++;
     return const [
       Agent(
         uuid: 'add6443a-41bd-e414-f6ad-e58d267f4e95',
@@ -19,6 +23,14 @@ class _FakeValorantApiService extends ValorantApiService {
         displayIcon: null,
         fullPortrait: null,
         role: AgentRole(displayName: 'Duelista'),
+        abilities: [
+          AgentAbility(
+            slot: 'Ability1',
+            displayName: 'Vendaval',
+            description: 'Impulsa a Jett.',
+            displayIcon: null,
+          ),
+        ],
         isPlayableCharacter: true,
       ),
       Agent(
@@ -166,6 +178,37 @@ void main() {
         findsOneWidget,
       );
       expect(find.byType(GridView), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'abre el detalle del agente al tocar su tarjeta sin pedir datos de nuevo y vuelve al catálogo al pulsar VOLVER',
+    (WidgetTester tester) async {
+      final apiService = _FakeValorantApiService();
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.darkTheme,
+          home: CatalogScreen(apiService: apiService),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(apiService.calls, 1);
+
+      await tester.tap(find.text('JETT'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('VOLVER'), findsOneWidget);
+      expect(find.text('HABILIDADES'), findsOneWidget);
+      expect(find.text('VENDAVAL'), findsOneWidget);
+      expect(apiService.calls, 1);
+
+      await tester.tap(find.text('VOLVER'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('AGENTES'), findsOneWidget);
+      expect(find.text('VOLVER'), findsNothing);
+      expect(apiService.calls, 1);
     },
   );
 }
