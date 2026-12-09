@@ -8,6 +8,7 @@ import 'package:valorant_dex/models/agent_role.dart';
 import 'package:valorant_dex/screens/catalog_screen.dart';
 import 'package:valorant_dex/services/valorant_api_service.dart';
 import 'package:valorant_dex/utils/app_theme.dart';
+import 'package:valorant_dex/widgets/role_filter_bar.dart';
 
 class _FakeValorantApiService extends ValorantApiService {
   int calls = 0;
@@ -311,6 +312,61 @@ void main() {
       await tester.tap(find.byTooltip('Limpiar búsqueda'));
       await tester.pump();
       expect(find.text('Ingresa al menos 2 caracteres.'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'muestra los chips de rol con TODOS activo por defecto, filtra por rol sin nuevas llamadas a la API y restaura todo al tocar TODOS',
+    (WidgetTester tester) async {
+      final apiService = _FakeValorantApiService();
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.darkTheme,
+          home: CatalogScreen(apiService: apiService),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final barFinder = find.byType(RoleFilterBar);
+      expect(barFinder, findsOneWidget);
+      expect(tester.widget<RoleFilterBar>(barFinder).selectedRole, 'TODOS');
+
+      for (final label in const [
+        'TODOS',
+        'DUELISTA',
+        'INICIADOR',
+        'CONTROLADOR',
+        'CENTINELA',
+      ]) {
+        expect(
+          find.descendant(of: barFinder, matching: find.text(label)),
+          findsOneWidget,
+        );
+      }
+
+      await tester.tap(
+        find.descendant(of: barFinder, matching: find.text('DUELISTA')),
+      );
+      await tester.pump();
+      expect(find.text('JETT'), findsOneWidget);
+      expect(find.text('SAGE'), findsNothing);
+      expect(apiService.calls, 1);
+
+      await tester.tap(
+        find.descendant(of: barFinder, matching: find.text('CENTINELA')),
+      );
+      await tester.pump();
+      expect(find.text('SAGE'), findsOneWidget);
+      expect(find.text('JETT'), findsNothing);
+      expect(apiService.calls, 1);
+
+      await tester.tap(
+        find.descendant(of: barFinder, matching: find.text('TODOS')),
+      );
+      await tester.pump();
+      expect(find.text('JETT'), findsOneWidget);
+      expect(find.text('SAGE'), findsOneWidget);
+      expect(apiService.calls, 1);
     },
   );
 }

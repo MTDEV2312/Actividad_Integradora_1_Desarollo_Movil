@@ -5,6 +5,7 @@ import 'package:valorant_dex/services/valorant_api_service.dart';
 import 'package:valorant_dex/utils/app_theme.dart';
 import 'package:valorant_dex/widgets/agent_card.dart';
 import 'package:valorant_dex/widgets/agent_search_bar.dart';
+import 'package:valorant_dex/widgets/role_filter_bar.dart';
 import 'package:valorant_dex/widgets/state_feedback_card.dart';
 
 /// Pantalla que muestra el catálogo de agentes jugables en una grilla de 2 columnas.
@@ -23,6 +24,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
   late final ValorantApiService _apiService;
   late Future<List<Agent>> _agentsFuture;
   String _searchQuery = '';
+  String _selectedRole = RoleFilterBar.allRoles;
 
   @override
   void initState() {
@@ -56,14 +58,17 @@ class _CatalogScreenState extends State<CatalogScreen> {
     });
   }
 
-  /// Filtra la lista cargada de agentes según la búsqueda activa.
+  /// Filtra la lista cargada de agentes según el rol y la búsqueda activos.
   List<Agent> _filterAgents(List<Agent> agents) {
-    if (_searchQuery.isEmpty) {
-      return agents;
-    }
-    return agents
-        .where((agent) => agent.displayName.toLowerCase().contains(_searchQuery))
-        .toList();
+    return agents.where((agent) {
+      final matchesRole =
+          _selectedRole == RoleFilterBar.allRoles ||
+          (agent.role?.displayName.trim().toUpperCase() ?? '') == _selectedRole;
+      final matchesSearch =
+          _searchQuery.isEmpty ||
+          agent.displayName.toLowerCase().contains(_searchQuery);
+      return matchesRole && matchesSearch;
+    }).toList();
   }
 
   /// Vuelve a solicitar la lista de agentes tras un error de conexión.
@@ -119,7 +124,16 @@ class _CatalogScreenState extends State<CatalogScreen> {
                 onSubmit: _submitSearch,
                 onClear: _clearSearch,
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
+              RoleFilterBar(
+                selectedRole: _selectedRole,
+                onSelected: (role) {
+                  setState(() {
+                    _selectedRole = role;
+                  });
+                },
+              ),
+              const SizedBox(height: 12),
               Expanded(
                 child: FutureBuilder<List<Agent>>(
                   future: _agentsFuture,
