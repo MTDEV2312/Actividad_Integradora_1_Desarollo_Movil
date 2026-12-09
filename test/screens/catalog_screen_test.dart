@@ -383,4 +383,48 @@ void main() {
       expect(apiService.calls, 1);
     },
   );
+
+  testWidgets(
+    'combina el filtro por rol con la búsqueda por nombre y muestra estado vacío cuando no hay coincidencias',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.darkTheme,
+          home: CatalogScreen(apiService: _FakeValorantApiService()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextFormField), 'je');
+      await tester.tap(find.byTooltip('Buscar'));
+      await tester.pump();
+
+      expect(find.text('JETT'), findsOneWidget);
+      expect(find.text('SAGE'), findsNothing);
+
+      final barFinder = find.byType(RoleFilterBar);
+      await tester.tap(
+        find.descendant(of: barFinder, matching: find.text('CENTINELA')),
+      );
+      await tester.pump();
+
+      expect(find.text('SIN RESULTADOS'), findsOneWidget);
+      expect(find.text('No se encontraron agentes.'), findsOneWidget);
+      expect(find.byType(GridView), findsNothing);
+
+      await tester.tap(
+        find.descendant(of: barFinder, matching: find.text('DUELISTA')),
+      );
+      await tester.pump();
+
+      expect(find.text('JETT'), findsOneWidget);
+      expect(find.text('SIN RESULTADOS'), findsNothing);
+
+      await tester.tap(find.byTooltip('Limpiar búsqueda'));
+      await tester.pump();
+
+      expect(find.text('JETT'), findsOneWidget);
+      expect(find.text('SAGE'), findsNothing);
+    },
+  );
 }
