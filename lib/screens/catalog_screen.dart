@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'package:valorant_dex/models/agent.dart';
+import 'package:valorant_dex/providers/agents_provider.dart';
 import 'package:valorant_dex/screens/agent_detail_screen.dart';
 import 'package:valorant_dex/services/valorant_api_service.dart';
 import 'package:valorant_dex/utils/app_theme.dart';
@@ -21,21 +23,45 @@ class CatalogScreen extends StatefulWidget {
 class _CatalogScreenState extends State<CatalogScreen> {
   final _searchFormKey = GlobalKey<FormState>();
   final _searchController = TextEditingController();
-  late final ValorantApiService _apiService;
-  late Future<List<Agent>> _agentsFuture;
+  late AgentsProvider _provider;
+  bool _ownsProvider = false;
+  bool _initialized = false;
   String _searchQuery = '';
   String _selectedRole = RoleFilterBar.allRoles;
 
   @override
-  void initState() {
-    super.initState();
-    _apiService = widget.apiService ?? ValorantApiService();
-    _agentsFuture = _apiService.getAgents();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_initialized) {
+      return;
+    }
+    _initialized = true;
+    if (widget.apiService != null) {
+      _provider = AgentsProvider(apiService: widget.apiService)..loadAgents();
+      _ownsProvider = true;
+      return;
+    }
+    try {
+      _provider = Provider.of<AgentsProvider>(context, listen: false);
+      if (!_provider.hasLoaded && !_provider.isLoading) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) {
+            _provider.loadAgents();
+          }
+        });
+      }
+    } on ProviderNotFoundException {
+      _provider = AgentsProvider()..loadAgents();
+      _ownsProvider = true;
+    }
   }
 
   @override
   void dispose() {
     _searchController.dispose();
+    if (_ownsProvider) {
+      _provider.dispose();
+    }
     super.dispose();
   }
 
@@ -69,13 +95,6 @@ class _CatalogScreenState extends State<CatalogScreen> {
           agent.displayName.toLowerCase().contains(_searchQuery);
       return matchesRole && matchesSearch;
     }).toList();
-  }
-
-  /// Vuelve a solicitar la lista de agentes tras un error de conexión.
-  void _retryLoadAgents() {
-    setState(() {
-      _agentsFuture = _apiService.getAgents();
-    });
   }
 
   @override
@@ -135,10 +154,10 @@ class _CatalogScreenState extends State<CatalogScreen> {
               ),
               const SizedBox(height: 12),
               Expanded(
-                child: FutureBuilder<List<Agent>>(
-                  future: _agentsFuture,
-                  builder: (context, snapshot) {
-                    if (snapshot.connectionState == ConnectionState.waiting) {
+                child: ListenableBuilder(
+                  listenable: _provider,
+                  builder: (context, _) {
+                    if (_provider.isLoading) {
                       return const Align(
                         alignment: Alignment.topCenter,
                         child: StateFeedbackCard(
@@ -149,7 +168,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                         ),
                       );
                     }
-                    if (snapshot.hasError) {
+                    if (_provider.hasError) {
                       return Align(
                         alignment: Alignment.topCenter,
                         child: StateFeedbackCard(
@@ -158,11 +177,11 @@ class _CatalogScreenState extends State<CatalogScreen> {
                           subtitle:
                               'Comprueba tu conexión e inténtalo de nuevo.',
                           actionLabel: 'REINTENTAR',
-                          onAction: _retryLoadAgents,
+                          onAction: _provider.retry,
                         ),
                       );
                     }
-                    final agents = snapshot.data ?? const <Agent>[];
+                    final agents = _provider.agents;
                     if (agents.isEmpty) {
                       return const Align(
                         alignment: Alignment.topCenter,

@@ -23,13 +23,13 @@ class _FakeApiService extends ValorantApiService {
 }
 
 void main() {
-  testWidgets('ValorantDexApp inicia mostrando el catálogo de agentes', (
+  testWidgets('ValorantDexApp inicia mostrando la pantalla de Inicio', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(ValorantDexApp(apiService: _FakeApiService()));
     await tester.pumpAndSettle();
 
-    expect(find.text('VALORANTDEX'), findsOneWidget);
-    expect(find.text('AGENTES'), findsOneWidget);
+    expect(find.text('VALORANTDEX'), findsAtLeastNWidgets(1));
+    expect(find.text('TU GUÍA DE AGENTES'), findsOneWidget);
   });
 }
