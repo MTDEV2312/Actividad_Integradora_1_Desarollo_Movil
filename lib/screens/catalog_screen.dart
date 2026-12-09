@@ -4,6 +4,7 @@ import 'package:valorant_dex/screens/agent_detail_screen.dart';
 import 'package:valorant_dex/services/valorant_api_service.dart';
 import 'package:valorant_dex/utils/app_theme.dart';
 import 'package:valorant_dex/widgets/agent_card.dart';
+import 'package:valorant_dex/widgets/agent_search_bar.dart';
 import 'package:valorant_dex/widgets/state_feedback_card.dart';
 
 /// Pantalla que muestra el catálogo de agentes jugables en una grilla de 2 columnas.
@@ -17,6 +18,8 @@ class CatalogScreen extends StatefulWidget {
 }
 
 class _CatalogScreenState extends State<CatalogScreen> {
+  final _searchFormKey = GlobalKey<FormState>();
+  final _searchController = TextEditingController();
   late final ValorantApiService _apiService;
   late Future<List<Agent>> _agentsFuture;
 
@@ -25,6 +28,17 @@ class _CatalogScreenState extends State<CatalogScreen> {
     super.initState();
     _apiService = widget.apiService ?? ValorantApiService();
     _agentsFuture = _apiService.getAgents();
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  /// Valida el formulario de búsqueda antes de aplicar el filtro.
+  void _submitSearch() {
+    _searchFormKey.currentState?.validate();
   }
 
   /// Vuelve a solicitar la lista de agentes tras un error de conexión.
@@ -71,6 +85,12 @@ class _CatalogScreenState extends State<CatalogScreen> {
                   fontSize: 12,
                   color: AppColors.mutedText,
                 ),
+              ),
+              const SizedBox(height: 16),
+              AgentSearchBar(
+                formKey: _searchFormKey,
+                controller: _searchController,
+                onSubmit: _submitSearch,
               ),
               const SizedBox(height: 16),
               Expanded(

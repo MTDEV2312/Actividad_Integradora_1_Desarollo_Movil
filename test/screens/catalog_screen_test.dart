@@ -211,4 +211,32 @@ void main() {
       expect(apiService.calls, 1);
     },
   );
+
+  testWidgets(
+    'muestra error de validación al enviar el buscador vacío o con menos de 2 caracteres sin alterar el catálogo',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.darkTheme,
+          home: CatalogScreen(apiService: _FakeValorantApiService()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip('Buscar'));
+      await tester.pump();
+
+      expect(find.text('Ingresa un nombre para buscar.'), findsOneWidget);
+      expect(find.text('JETT'), findsOneWidget);
+      expect(find.text('SAGE'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextFormField), 'j');
+      await tester.tap(find.byTooltip('Buscar'));
+      await tester.pump();
+
+      expect(find.text('Ingresa al menos 2 caracteres.'), findsOneWidget);
+      expect(find.text('JETT'), findsOneWidget);
+      expect(find.text('SAGE'), findsOneWidget);
+    },
+  );
 }
