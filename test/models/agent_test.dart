@@ -61,4 +61,49 @@ void main() {
     expect(agent.role, isNull);
     expect(agent.isPlayableCharacter, isTrue);
   });
+
+  test(
+    'parsea la lista de habilidades del agente incluyendo una pasiva sin ícono y tolera abilities nulo',
+    () {
+      final json = <String, dynamic>{
+        'uuid': 'add6443a-41bd-e414-f6ad-e58d267f4e95',
+        'displayName': 'Jett',
+        'description': 'Agente ágil de Corea del Sur.',
+        'isPlayableCharacter': true,
+        'abilities': [
+          {
+            'slot': 'Ability1',
+            'displayName': 'Vendaval',
+            'description': 'Impulsa a Jett hacia arriba.',
+            'displayIcon': 'https://example.com/q.png',
+          },
+          {
+            'slot': 'Passive',
+            'displayName': 'Deriva',
+            'description': 'Permite planear en el aire.',
+            'displayIcon': null,
+          },
+        ],
+      };
+
+      final agent = Agent.fromJson(json);
+
+      expect(agent.abilities.length, 2);
+      expect(agent.abilities[0].slot, 'Ability1');
+      expect(agent.abilities[0].displayName, 'Vendaval');
+      expect(agent.abilities[0].description, 'Impulsa a Jett hacia arriba.');
+      expect(agent.abilities[0].displayIcon, 'https://example.com/q.png');
+      expect(agent.abilities[1].slot, 'Passive');
+      expect(agent.abilities[1].displayName, 'Deriva');
+      expect(agent.abilities[1].description, 'Permite planear en el aire.');
+      expect(agent.abilities[1].displayIcon, isNull);
+
+      final agentWithoutAbilities = Agent.fromJson(<String, dynamic>{
+        'uuid': 'omen-1',
+        'displayName': 'Omen',
+        'abilities': null,
+      });
+      expect(agentWithoutAbilities.abilities, isEmpty);
+    },
+  );
 }
