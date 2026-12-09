@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:valorant_dex/main.dart';
 import 'package:valorant_dex/models/agent.dart';
 import 'package:valorant_dex/models/agent_role.dart';
@@ -35,6 +36,7 @@ void main() {
   testWidgets(
     'navega entre INICIO, AGENTES y FAVORITOS desde accesos rápidos y barra inferior sin repetir peticiones a la API',
     (WidgetTester tester) async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
       final apiService = _ShellFakeApiService();
 
       await tester.pumpWidget(ValorantDexApp(apiService: apiService));

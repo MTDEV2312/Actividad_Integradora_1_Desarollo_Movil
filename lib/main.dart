@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:valorant_dex/providers/agents_provider.dart';
+import 'package:valorant_dex/providers/favorites_provider.dart';
 import 'package:valorant_dex/screens/main_shell_screen.dart';
 import 'package:valorant_dex/services/valorant_api_service.dart';
 import 'package:valorant_dex/utils/app_theme.dart';
@@ -9,7 +10,7 @@ void main() {
   runApp(const ValorantDexApp());
 }
 
-/// Widget raíz de la aplicación ValorantDex con estado global de agentes.
+/// Widget raíz de la aplicación ValorantDex con estado global compartido.
 class ValorantDexApp extends StatelessWidget {
   const ValorantDexApp({super.key, this.apiService});
 
@@ -17,8 +18,15 @@ class ValorantDexApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider<AgentsProvider>(
-      create: (_) => AgentsProvider(apiService: apiService)..loadAgents(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider<AgentsProvider>(
+          create: (_) => AgentsProvider(apiService: apiService)..loadAgents(),
+        ),
+        ChangeNotifierProvider<FavoritesProvider>(
+          create: (_) => FavoritesProvider()..loadFavorites(),
+        ),
+      ],
       child: MaterialApp(
         title: 'ValorantDex',
         debugShowCheckedModeBanner: false,

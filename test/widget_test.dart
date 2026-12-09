@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:valorant_dex/main.dart';
 import 'package:valorant_dex/models/agent.dart';
 import 'package:valorant_dex/models/agent_role.dart';
@@ -26,6 +27,7 @@ void main() {
   testWidgets('ValorantDexApp inicia mostrando la pantalla de Inicio', (
     WidgetTester tester,
   ) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
     await tester.pumpWidget(ValorantDexApp(apiService: _FakeApiService()));
     await tester.pumpAndSettle();
 

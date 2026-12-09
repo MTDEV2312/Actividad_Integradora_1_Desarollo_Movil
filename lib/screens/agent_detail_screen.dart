@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'package:valorant_dex/models/agent.dart';
+import 'package:valorant_dex/providers/favorites_provider.dart';
 import 'package:valorant_dex/utils/app_theme.dart';
 import 'package:valorant_dex/widgets/ability_tile.dart';
+import 'package:valorant_dex/widgets/favorite_toggle_button.dart';
 
 /// Pantalla de detalle que muestra retrato, rol, descripción y habilidades del agente.
 class AgentDetailScreen extends StatelessWidget {
@@ -11,6 +14,8 @@ class AgentDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final favorites = _maybeFavorites(context);
+    final isFavorite = favorites?.isFavorite(agent.uuid) ?? false;
     final portraitUrl = _resolvePortraitUrl();
     final roleLabel = _resolveRoleLabel();
     final description = agent.description.trim().isNotEmpty
@@ -24,32 +29,49 @@ class AgentDetailScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              InkWell(
-                onTap: () => Navigator.of(context).maybePop(),
-                borderRadius: BorderRadius.circular(6),
-                child: const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 4),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.arrow_back,
-                        size: 16,
-                        color: AppColors.mutedText,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  InkWell(
+                    onTap: () => Navigator.of(context).maybePop(),
+                    borderRadius: BorderRadius.circular(6),
+                    child: const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 4),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.arrow_back,
+                            size: 16,
+                            color: AppColors.mutedText,
+                          ),
+                          SizedBox(width: 6),
+                          Text(
+                            'VOLVER',
+                            style: TextStyle(
+                              fontFamily: 'Inter',
+                              fontWeight: FontWeight.w600,
+                              fontSize: 11,
+                              color: AppColors.mutedText,
+                            ),
+                          ),
+                        ],
                       ),
-                      SizedBox(width: 6),
-                      Text(
-                        'VOLVER',
-                        style: TextStyle(
-                          fontFamily: 'Inter',
-                          fontWeight: FontWeight.w600,
-                          fontSize: 11,
-                          color: AppColors.mutedText,
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
-                ),
+                  if (favorites != null)
+                    IconButton(
+                      onPressed: () => favorites.toggleFavorite(agent.uuid),
+                      tooltip: isFavorite
+                          ? 'Quitar de favoritos'
+                          : 'Agregar a favoritos',
+                      icon: Icon(
+                        isFavorite ? Icons.favorite : Icons.favorite_border,
+                        color: AppColors.valorantRed,
+                        size: 24,
+                      ),
+                    ),
+                ],
               ),
               const SizedBox(height: 16),
               Container(
@@ -125,11 +147,26 @@ class AgentDetailScreen extends StatelessWidget {
                   if (i > 0) const SizedBox(height: 8),
                   AbilityTile(ability: agent.abilities[i]),
                 ],
+              if (favorites != null) ...[
+                const SizedBox(height: 18),
+                FavoriteToggleButton(
+                  isFavorite: isFavorite,
+                  onPressed: () => favorites.toggleFavorite(agent.uuid),
+                ),
+              ],
             ],
           ),
         ),
       ),
     );
+  }
+
+  FavoritesProvider? _maybeFavorites(BuildContext context) {
+    try {
+      return context.watch<FavoritesProvider>();
+    } on ProviderNotFoundException {
+      return null;
+    }
   }
 
   String? _resolvePortraitUrl() {
