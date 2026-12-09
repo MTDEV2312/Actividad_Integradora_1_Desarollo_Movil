@@ -62,6 +62,11 @@ class _FlakyValorantApiService extends ValorantApiService {
   }
 }
 
+class _EmptyValorantApiService extends ValorantApiService {
+  @override
+  Future<List<Agent>> getAgents() async => const <Agent>[];
+}
+
 void main() {
   testWidgets(
     'muestra el encabezado de ValorantDex y una tarjeta por agente con su nombre y rol en grilla de 2 columnas',
@@ -140,6 +145,27 @@ void main() {
       expect(find.text('JETT'), findsOneWidget);
       expect(find.text('DUELISTA'), findsOneWidget);
       expect(find.text('REINTENTAR'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'muestra un estado vacío claro cuando la API devuelve una lista sin agentes',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.darkTheme,
+          home: CatalogScreen(apiService: _EmptyValorantApiService()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('SIN RESULTADOS'), findsOneWidget);
+      expect(find.text('No se encontraron agentes.'), findsOneWidget);
+      expect(
+        find.text('No hay agentes disponibles en este momento.'),
+        findsOneWidget,
+      );
+      expect(find.byType(GridView), findsNothing);
     },
   );
 }

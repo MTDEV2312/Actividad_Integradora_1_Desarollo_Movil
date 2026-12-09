@@ -101,6 +101,17 @@ class _CatalogScreenState extends State<CatalogScreen> {
                       );
                     }
                     final agents = snapshot.data ?? const <Agent>[];
+                    if (agents.isEmpty) {
+                      return const Align(
+                        alignment: Alignment.topCenter,
+                        child: StateFeedbackCard(
+                          tag: 'SIN RESULTADOS',
+                          title: 'No se encontraron agentes.',
+                          subtitle:
+                              'No hay agentes disponibles en este momento.',
+                        ),
+                      );
+                    }
                     return GridView.builder(
                       itemCount: agents.length,
                       gridDelegate:
