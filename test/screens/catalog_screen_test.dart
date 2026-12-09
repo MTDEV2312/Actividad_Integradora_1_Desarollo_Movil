@@ -98,13 +98,19 @@ void main() {
         find.text('Encuentra el agente que se adapta a tu estilo.'),
         findsOneWidget,
       );
-      expect(find.text('JETT'), findsOneWidget);
-      expect(find.text('DUELISTA'), findsOneWidget);
-      expect(find.text('SAGE'), findsOneWidget);
-      expect(find.text('CENTINELA'), findsOneWidget);
-
       final gridFinder = find.byType(GridView);
       expect(gridFinder, findsOneWidget);
+      expect(find.text('JETT'), findsOneWidget);
+      expect(
+        find.descendant(of: gridFinder, matching: find.text('DUELISTA')),
+        findsOneWidget,
+      );
+      expect(find.text('SAGE'), findsOneWidget);
+      expect(
+        find.descendant(of: gridFinder, matching: find.text('CENTINELA')),
+        findsOneWidget,
+      );
+
       final grid = tester.widget<GridView>(gridFinder);
       final delegate =
           grid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount;
@@ -156,7 +162,13 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('JETT'), findsOneWidget);
-      expect(find.text('DUELISTA'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(GridView),
+          matching: find.text('DUELISTA'),
+        ),
+        findsOneWidget,
+      );
       expect(find.text('REINTENTAR'), findsNothing);
     },
   );
@@ -196,6 +208,8 @@ void main() {
 
       expect(apiService.calls, 1);
 
+      await tester.ensureVisible(find.text('JETT'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('JETT'));
       await tester.pumpAndSettle();
 
