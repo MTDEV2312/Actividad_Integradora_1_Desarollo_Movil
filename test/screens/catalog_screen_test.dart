@@ -239,4 +239,34 @@ void main() {
       expect(find.text('SAGE'), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'filtra agentes por nombre ignorando mayúsculas y espacios al enviar una búsqueda válida sin nuevas llamadas a la API',
+    (WidgetTester tester) async {
+      final apiService = _FakeValorantApiService();
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.darkTheme,
+          home: CatalogScreen(apiService: apiService),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextFormField), '  je  ');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pump();
+
+      expect(find.text('JETT'), findsOneWidget);
+      expect(find.text('SAGE'), findsNothing);
+      expect(apiService.calls, 1);
+
+      await tester.enterText(find.byType(TextFormField), 'SAG');
+      await tester.tap(find.byTooltip('Buscar'));
+      await tester.pump();
+
+      expect(find.text('SAGE'), findsOneWidget);
+      expect(find.text('JETT'), findsNothing);
+      expect(apiService.calls, 1);
+    },
+  );
 }

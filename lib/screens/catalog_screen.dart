@@ -22,6 +22,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
   final _searchController = TextEditingController();
   late final ValorantApiService _apiService;
   late Future<List<Agent>> _agentsFuture;
+  String _searchQuery = '';
 
   @override
   void initState() {
@@ -38,7 +39,22 @@ class _CatalogScreenState extends State<CatalogScreen> {
 
   /// Valida el formulario de búsqueda antes de aplicar el filtro.
   void _submitSearch() {
-    _searchFormKey.currentState?.validate();
+    if (!(_searchFormKey.currentState?.validate() ?? false)) {
+      return;
+    }
+    setState(() {
+      _searchQuery = _searchController.text.trim().toLowerCase();
+    });
+  }
+
+  /// Filtra la lista cargada de agentes según la búsqueda activa.
+  List<Agent> _filterAgents(List<Agent> agents) {
+    if (_searchQuery.isEmpty) {
+      return agents;
+    }
+    return agents
+        .where((agent) => agent.displayName.toLowerCase().contains(_searchQuery))
+        .toList();
   }
 
   /// Vuelve a solicitar la lista de agentes tras un error de conexión.
@@ -133,8 +149,9 @@ class _CatalogScreenState extends State<CatalogScreen> {
                         ),
                       );
                     }
+                    final visibleAgents = _filterAgents(agents);
                     return GridView.builder(
-                      itemCount: agents.length,
+                      itemCount: visibleAgents.length,
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 2,
@@ -143,7 +160,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                             childAspectRatio: 0.9,
                           ),
                       itemBuilder: (context, index) {
-                        final agent = agents[index];
+                        final agent = visibleAgents[index];
                         return AgentCard(
                           agent: agent,
                           onTap: () {
