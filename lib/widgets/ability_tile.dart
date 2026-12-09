@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:valorant_dex/models/agent_ability.dart';
 import 'package:valorant_dex/utils/app_theme.dart';
+import 'package:valorant_dex/utils/valorant_rich_text.dart';
 
 /// Tarjeta reutilizable que muestra la tecla, ícono, nombre y descripción de una habilidad.
 class AbilityTile extends StatelessWidget {
@@ -75,14 +76,13 @@ class AbilityTile extends StatelessWidget {
                 ),
                 if (description.isNotEmpty) ...[
                   const SizedBox(height: 4),
-                  Text(
-                    description,
-                    style: const TextStyle(
-                      fontFamily: 'Inter',
-                      fontWeight: FontWeight.w400,
-                      fontSize: 11,
-                      height: 1.4,
-                      color: AppColors.mutedText,
+                  Text.rich(
+                    TextSpan(
+                      style: _descriptionStyle,
+                      children: parseValorantRichText(
+                        description,
+                        baseStyle: _descriptionStyle,
+                      ),
                     ),
                   ),
                 ],
@@ -93,6 +93,14 @@ class AbilityTile extends StatelessWidget {
       ),
     );
   }
+
+  static const TextStyle _descriptionStyle = TextStyle(
+    fontFamily: 'Inter',
+    fontWeight: FontWeight.w400,
+    fontSize: 11,
+    height: 1.4,
+    color: AppColors.mutedText,
+  );
 
   String _resolveSlotKey() {
     switch (ability.slot) {

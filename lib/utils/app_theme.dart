@@ -10,6 +10,7 @@ class AppColors {
   static const Color raisedSurface = Color(0xFF263545);
   static const Color lightText = Color(0xFFECE8E1);
   static const Color mutedText = Color(0xFFA6B0BA);
+  static const Color tealAccent = Color(0xFF35C99A);
 }
 
 /// Definiciones de tema global para ValorantDex.
