@@ -67,4 +67,75 @@ void main() {
       expect(find.text('Aún no guardaste agentes.'), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'muestra los agentes favoritos en orden de guardado con contador táctico, abre el detalle al tocar una tarjeta y elimina de la lista y persistencia al tocar el corazón',
+    (WidgetTester tester) async {
+      SharedPreferences.setMockInitialValues({
+        'favorite_agent_uuids': [
+          '569fdd95-4d10-43ab-ca70-79becc718b46',
+          'add6443a-41bd-e414-f6ad-e58d267f4e95',
+        ],
+      });
+
+      await tester.pumpWidget(
+        MultiProvider(
+          providers: [
+            ChangeNotifierProvider<AgentsProvider>(
+              create: (_) =>
+                  AgentsProvider(apiService: _FakeFavoritesApiService())
+                    ..loadAgents(),
+            ),
+            ChangeNotifierProvider<FavoritesProvider>(
+              create: (_) => FavoritesProvider()..loadFavorites(),
+            ),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.darkTheme,
+            home: const FavoritesScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('02'), findsOneWidget);
+      expect(find.text('SIN FAVORITOS'), findsNothing);
+      expect(find.text('SAGE'), findsOneWidget);
+      expect(find.text('JETT'), findsOneWidget);
+      expect(find.text('VER DETALLES  →'), findsNWidgets(2));
+
+      expect(
+        tester.getTopLeft(find.text('SAGE')).dy <
+            tester.getTopLeft(find.text('JETT')).dy,
+        isTrue,
+      );
+
+      await tester.tap(find.text('SAGE'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('VOLVER'), findsOneWidget);
+      expect(find.text('QUITAR DE FAVORITOS'), findsOneWidget);
+
+      await tester.tap(find.text('VOLVER'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip('Eliminar a Sage de favoritos'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('01'), findsOneWidget);
+      expect(find.text('SAGE'), findsNothing);
+      expect(find.text('JETT'), findsOneWidget);
+
+      final reloaded = FavoritesProvider();
+      await reloaded.loadFavorites();
+      expect(reloaded.favoriteUuids, ['add6443a-41bd-e414-f6ad-e58d267f4e95']);
+
+      await tester.tap(find.byTooltip('Eliminar a Jett de favoritos'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('00'), findsOneWidget);
+      expect(find.text('SIN FAVORITOS'), findsOneWidget);
+      expect(find.text('Aún no guardaste agentes.'), findsOneWidget);
+    },
+  );
 }
