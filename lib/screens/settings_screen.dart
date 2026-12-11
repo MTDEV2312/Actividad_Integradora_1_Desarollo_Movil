@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:valorant_dex/providers/theme_provider.dart';
+import 'package:valorant_dex/utils/app_theme.dart';
 
 /// Pantalla de Configuración con el selector global de tema e información de la app.
 class SettingsScreen extends StatelessWidget {
@@ -171,6 +172,39 @@ class SettingsScreen extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       'Versión 1.0.0',
+                      style: TextStyle(
+                        fontFamily: 'Inter',
+                        fontWeight: FontWeight.w400,
+                        fontSize: 10,
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(13),
+                decoration: BoxDecoration(
+                  color: colors.surface,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'PREFERENCIAS LOCALES',
+                      style: TextStyle(
+                        fontFamily: 'Inter',
+                        fontWeight: FontWeight.w600,
+                        fontSize: 10,
+                        color: AppColors.tealAccent,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      'Tema y agentes favoritos permanecen guardados aunque cierres la aplicación.',
                       style: TextStyle(
                         fontFamily: 'Inter',
                         fontWeight: FontWeight.w400,
