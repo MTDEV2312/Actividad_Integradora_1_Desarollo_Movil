@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:valorant_dex/providers/theme_provider.dart';
 
-/// Pantalla de Configuración con el selector global de tema claro y oscuro.
+/// Pantalla de Configuración con el selector global de tema e información de la app.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
@@ -108,6 +108,69 @@ class SettingsScreen extends StatelessWidget {
                     const SizedBox(height: 10),
                     Text(
                       'La preferencia se guarda en el dispositivo y se restaura al abrir la app.',
+                      style: TextStyle(
+                        fontFamily: 'Inter',
+                        fontWeight: FontWeight.w400,
+                        fontSize: 10,
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: colors.surface,
+                  borderRadius: BorderRadius.circular(9),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'ACERCA DE',
+                      style: TextStyle(
+                        fontFamily: 'Inter',
+                        fontWeight: FontWeight.w600,
+                        fontSize: 12,
+                        color: colors.primary,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      'ValorantDex',
+                      style: TextStyle(
+                        fontFamily: 'BarlowCondensed',
+                        fontWeight: FontWeight.w700,
+                        fontSize: 16,
+                        color: colors.onSurface,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      'Enciclopedia no oficial de agentes de VALORANT.',
+                      style: TextStyle(
+                        fontFamily: 'Inter',
+                        fontWeight: FontWeight.w400,
+                        fontSize: 11,
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Datos proporcionados por valorant-api.com',
+                      style: TextStyle(
+                        fontFamily: 'Inter',
+                        fontWeight: FontWeight.w400,
+                        fontSize: 10,
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Versión 1.0.0',
                       style: TextStyle(
                         fontFamily: 'Inter',
                         fontWeight: FontWeight.w400,

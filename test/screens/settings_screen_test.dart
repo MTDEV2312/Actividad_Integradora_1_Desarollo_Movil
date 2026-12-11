@@ -59,4 +59,40 @@ void main() {
       expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
     },
   );
+
+  testWidgets(
+    'muestra la sección ACERCA DE con nombre, descripción, fuente valorant-api.com y versión 1.0.0',
+    (WidgetTester tester) async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final themeProvider = ThemeProvider();
+      await themeProvider.loadTheme();
+
+      await tester.pumpWidget(
+        ChangeNotifierProvider<ThemeProvider>.value(
+          value: themeProvider,
+          child: Consumer<ThemeProvider>(
+            builder: (context, provider, _) => MaterialApp(
+              theme: AppTheme.lightTheme,
+              darkTheme: AppTheme.darkTheme,
+              themeMode: provider.themeMode,
+              home: const SettingsScreen(),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('ACERCA DE'), findsOneWidget);
+      expect(find.text('ValorantDex'), findsOneWidget);
+      expect(
+        find.text('Enciclopedia no oficial de agentes de VALORANT.'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Datos proporcionados por valorant-api.com'),
+        findsOneWidget,
+      );
+      expect(find.text('Versión 1.0.0'), findsOneWidget);
+    },
+  );
 }
