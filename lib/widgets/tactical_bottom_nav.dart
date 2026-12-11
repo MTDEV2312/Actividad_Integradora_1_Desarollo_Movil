@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:valorant_dex/utils/app_theme.dart';
 
 /// Barra de navegación inferior táctica con las secciones principales de la app.
 class TacticalBottomNav extends StatelessWidget {
@@ -14,6 +13,7 @@ class TacticalBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return SafeArea(
       top: false,
       child: Padding(
@@ -21,7 +21,7 @@ class TacticalBottomNav extends StatelessWidget {
         child: Container(
           height: 58,
           decoration: BoxDecoration(
-            color: AppColors.surface,
+            color: colors.surface,
             borderRadius: BorderRadius.circular(12),
           ),
           clipBehavior: Clip.antiAlias,
@@ -44,6 +44,12 @@ class TacticalBottomNav extends StatelessWidget {
                 label: 'FAVORITOS',
                 isSelected: currentIndex == 2,
                 onTap: () => onTap(2),
+              ),
+              _NavItem(
+                icon: Icons.settings_outlined,
+                label: 'AJUSTES',
+                isSelected: currentIndex == 3,
+                onTap: () => onTap(3),
               ),
             ],
           ),
@@ -68,7 +74,8 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = isSelected ? AppColors.valorantRed : AppColors.mutedText;
+    final colors = Theme.of(context).colorScheme;
+    final color = isSelected ? colors.primary : colors.onSurfaceVariant;
     return Expanded(
       child: InkWell(
         onTap: onTap,

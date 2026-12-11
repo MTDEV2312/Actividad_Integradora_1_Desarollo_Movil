@@ -5,6 +5,7 @@ import 'package:valorant_dex/main.dart';
 import 'package:valorant_dex/models/agent.dart';
 import 'package:valorant_dex/models/agent_role.dart';
 import 'package:valorant_dex/services/valorant_api_service.dart';
+import 'package:valorant_dex/utils/app_theme.dart';
 import 'package:valorant_dex/widgets/tactical_bottom_nav.dart';
 
 class _ShellFakeApiService extends ValorantApiService {
@@ -96,6 +97,65 @@ void main() {
       );
       expect(find.text('TU GUÍA DE AGENTES'), findsOneWidget);
       expect(apiService.calls, 1);
+    },
+  );
+
+  testWidgets(
+    'abre AJUSTES desde la barra inferior, cambia el tema global a claro en MaterialApp y aplica colores del tema claro en las pantallas',
+    (WidgetTester tester) async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+
+      await tester.pumpWidget(ValorantDexApp(apiService: _ShellFakeApiService()));
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
+        ThemeMode.dark,
+      );
+
+      final navFinder = find.byType(TacticalBottomNav);
+      await tester.tap(
+        find.descendant(of: navFinder, matching: find.text('AJUSTES')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.widget<TacticalBottomNav>(navFinder).currentIndex, 3);
+      expect(find.text('CONFIGURACIÓN'), findsOneWidget);
+
+      await tester.tap(find.byType(Switch));
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
+        ThemeMode.light,
+      );
+
+      await tester.tap(
+        find.descendant(of: navFinder, matching: find.text('INICIO')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        Theme.of(tester.element(find.text('TU GUÍA DE AGENTES'))).brightness,
+        Brightness.light,
+      );
+      expect(
+        tester.widget<Text>(find.text('TU GUÍA DE AGENTES')).style?.color,
+        AppColors.darkText,
+      );
+
+      await tester.pumpWidget(
+        ValorantDexApp(
+          key: const ValueKey('restarted'),
+          apiService: _ShellFakeApiService(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
+        ThemeMode.light,
+      );
     },
   );
 }

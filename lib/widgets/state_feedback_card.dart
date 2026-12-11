@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:valorant_dex/utils/app_theme.dart';
 
 /// Tarjeta reutilizable para mostrar estados de carga, error o vacío según Figma.
 class StateFeedbackCard extends StatelessWidget {
@@ -22,11 +21,12 @@ class StateFeedbackCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: colors.surface,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Column(
@@ -35,42 +35,42 @@ class StateFeedbackCard extends StatelessWidget {
         children: [
           Text(
             tag,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'Inter',
               fontWeight: FontWeight.w600,
               fontSize: 10,
-              color: AppColors.valorantRed,
+              color: colors.primary,
             ),
           ),
           if (showLoader) ...[
             const SizedBox(height: 10),
-            const SizedBox(
+            SizedBox(
               width: 24,
               height: 24,
               child: CircularProgressIndicator(
                 strokeWidth: 2.5,
-                color: AppColors.valorantRed,
+                color: colors.primary,
               ),
             ),
           ],
           const SizedBox(height: 8),
           Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'Inter',
               fontWeight: FontWeight.w600,
               fontSize: 13,
-              color: AppColors.lightText,
+              color: colors.onSurface,
             ),
           ),
           const SizedBox(height: 4),
           Text(
             subtitle,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'Inter',
               fontWeight: FontWeight.w400,
               fontSize: 11,
-              color: AppColors.mutedText,
+              color: colors.onSurfaceVariant,
             ),
           ),
           if (actionLabel != null && onAction != null) ...[
@@ -78,8 +78,8 @@ class StateFeedbackCard extends StatelessWidget {
             ElevatedButton(
               onPressed: onAction,
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.valorantRed,
-                foregroundColor: Colors.white,
+                backgroundColor: colors.primary,
+                foregroundColor: colors.onPrimary,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
                   vertical: 9,

@@ -4,7 +4,6 @@ import 'package:valorant_dex/models/agent.dart';
 import 'package:valorant_dex/providers/agents_provider.dart';
 import 'package:valorant_dex/providers/favorites_provider.dart';
 import 'package:valorant_dex/screens/agent_detail_screen.dart';
-import 'package:valorant_dex/utils/app_theme.dart';
 import 'package:valorant_dex/widgets/favorite_agent_tile.dart';
 import 'package:valorant_dex/widgets/state_feedback_card.dart';
 
@@ -14,6 +13,7 @@ class FavoritesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     final agentsProvider = context.watch<AgentsProvider>();
     final favorites = context.watch<FavoritesProvider>();
     final favoriteAgents = _resolveFavoriteAgents(
@@ -32,33 +32,33 @@ class FavoritesScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'VALORANTDEX',
                 style: TextStyle(
                   fontFamily: 'BarlowCondensed',
                   fontWeight: FontWeight.w700,
                   fontSize: 14,
-                  color: AppColors.lightText,
+                  color: colors.onSurface,
                 ),
               ),
               const SizedBox(height: 5),
-              const Text(
+              Text(
                 'TUS FAVORITOS',
                 style: TextStyle(
                   fontFamily: 'BarlowCondensed',
                   fontWeight: FontWeight.w700,
                   fontSize: 30,
-                  color: AppColors.lightText,
+                  color: colors.onSurface,
                 ),
               ),
               const SizedBox(height: 5),
-              const Text(
+              Text(
                 'Tu selección personal de agentes.',
                 style: TextStyle(
                   fontFamily: 'Inter',
                   fontWeight: FontWeight.w400,
                   fontSize: 12,
-                  color: AppColors.mutedText,
+                  color: colors.onSurfaceVariant,
                 ),
               ),
               const SizedBox(height: 16),
@@ -66,28 +66,28 @@ class FavoritesScreen extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: AppColors.surface,
+                  color: colors.surface,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(
                   children: [
                     Text(
                       countLabel,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'BarlowCondensed',
                         fontWeight: FontWeight.w700,
                         fontSize: 27,
-                        color: AppColors.valorantRed,
+                        color: colors.primary,
                       ),
                     ),
                     const SizedBox(width: 10),
-                    const Text(
+                    Text(
                       'AGENTES GUARDADOS',
                       style: TextStyle(
                         fontFamily: 'Inter',
                         fontWeight: FontWeight.w600,
                         fontSize: 11,
-                        color: AppColors.lightText,
+                        color: colors.onSurface,
                       ),
                     ),
                   ],

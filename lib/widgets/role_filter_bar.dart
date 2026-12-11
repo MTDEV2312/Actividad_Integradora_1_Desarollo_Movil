@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:valorant_dex/utils/app_theme.dart';
 
 /// Barra horizontal desplazable con los filtros por rol táctico.
 class RoleFilterBar extends StatelessWidget {
@@ -24,23 +23,24 @@ class RoleFilterBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
         children: [
           for (var i = 0; i < roles.length; i++) ...[
             if (i > 0) const SizedBox(width: 6),
-            _buildChip(roles[i]),
+            _buildChip(roles[i], colors),
           ],
         ],
       ),
     );
   }
 
-  Widget _buildChip(String role) {
+  Widget _buildChip(String role, ColorScheme colors) {
     final isSelected = selectedRole == role;
     return Material(
-      color: isSelected ? AppColors.valorantRed : AppColors.surface,
+      color: isSelected ? colors.primary : colors.surface,
       borderRadius: BorderRadius.circular(5),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -53,7 +53,7 @@ class RoleFilterBar extends StatelessWidget {
               fontFamily: 'Inter',
               fontWeight: FontWeight.w600,
               fontSize: 10,
-              color: isSelected ? Colors.white : AppColors.mutedText,
+              color: isSelected ? colors.onPrimary : colors.onSurfaceVariant,
             ),
           ),
         ),

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:valorant_dex/models/agent.dart';
-import 'package:valorant_dex/utils/app_theme.dart';
 
 /// Tarjeta de acceso rápido mostrada en la pantalla de Inicio.
 class HomeQuickActionCard extends StatelessWidget {
@@ -19,8 +18,9 @@ class HomeQuickActionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return Material(
-      color: AppColors.surface,
+      color: colors.surface,
       borderRadius: BorderRadius.circular(9),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -30,25 +30,25 @@ class HomeQuickActionCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(icon, size: 22, color: AppColors.valorantRed),
+              Icon(icon, size: 22, color: colors.primary),
               const SizedBox(height: 6),
               Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'BarlowCondensed',
                   fontWeight: FontWeight.w700,
                   fontSize: 12,
-                  color: AppColors.lightText,
+                  color: colors.onSurface,
                 ),
               ),
               const SizedBox(height: 3),
               Text(
                 subtitle,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Inter',
                   fontWeight: FontWeight.w400,
                   fontSize: 10,
-                  color: AppColors.mutedText,
+                  color: colors.onSurfaceVariant,
                 ),
               ),
             ],
@@ -72,13 +72,14 @@ class PopularAgentTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     final roleName = agent.role?.displayName.trim();
     final roleLabel = (roleName != null && roleName.isNotEmpty)
         ? roleName.toUpperCase()
         : 'SIN ROL';
 
     return Material(
-      color: AppColors.surface,
+      color: colors.surface,
       borderRadius: BorderRadius.circular(7),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -92,11 +93,11 @@ class PopularAgentTile extends StatelessWidget {
                 agent.displayName.toUpperCase(),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'BarlowCondensed',
                   fontWeight: FontWeight.w700,
                   fontSize: 11,
-                  color: AppColors.lightText,
+                  color: colors.onSurface,
                 ),
               ),
               const SizedBox(height: 4),
@@ -104,11 +105,11 @@ class PopularAgentTile extends StatelessWidget {
                 roleLabel,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Inter',
                   fontWeight: FontWeight.w600,
                   fontSize: 8,
-                  color: AppColors.valorantRed,
+                  color: colors.primary,
                 ),
               ),
             ],

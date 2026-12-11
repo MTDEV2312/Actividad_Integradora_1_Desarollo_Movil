@@ -4,7 +4,6 @@ import 'package:valorant_dex/models/agent.dart';
 import 'package:valorant_dex/providers/agents_provider.dart';
 import 'package:valorant_dex/screens/agent_detail_screen.dart';
 import 'package:valorant_dex/services/valorant_api_service.dart';
-import 'package:valorant_dex/utils/app_theme.dart';
 import 'package:valorant_dex/widgets/agent_card.dart';
 import 'package:valorant_dex/widgets/agent_search_bar.dart';
 import 'package:valorant_dex/widgets/role_filter_bar.dart';
@@ -99,6 +98,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -106,33 +106,33 @@ class _CatalogScreenState extends State<CatalogScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'VALORANTDEX',
                 style: TextStyle(
                   fontFamily: 'BarlowCondensed',
                   fontWeight: FontWeight.w700,
                   fontSize: 14,
-                  color: AppColors.lightText,
+                  color: colors.onSurface,
                 ),
               ),
               const SizedBox(height: 5),
-              const Text(
+              Text(
                 'AGENTES',
                 style: TextStyle(
                   fontFamily: 'BarlowCondensed',
                   fontWeight: FontWeight.w700,
                   fontSize: 30,
-                  color: AppColors.lightText,
+                  color: colors.onSurface,
                 ),
               ),
               const SizedBox(height: 5),
-              const Text(
+              Text(
                 'Encuentra el agente que se adapta a tu estilo.',
                 style: TextStyle(
                   fontFamily: 'Inter',
                   fontWeight: FontWeight.w400,
                   fontSize: 12,
-                  color: AppColors.mutedText,
+                  color: colors.onSurfaceVariant,
                 ),
               ),
               const SizedBox(height: 16),

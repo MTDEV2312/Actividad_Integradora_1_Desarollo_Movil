@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:valorant_dex/utils/app_theme.dart';
 
 /// Botón reutilizable para agregar o quitar un agente de favoritos.
 class FavoriteToggleButton extends StatelessWidget {
@@ -14,6 +13,7 @@ class FavoriteToggleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return SizedBox(
       width: double.infinity,
       child: ElevatedButton.icon(
@@ -21,18 +21,17 @@ class FavoriteToggleButton extends StatelessWidget {
         icon: Icon(
           isFavorite ? Icons.favorite : Icons.favorite_border,
           size: 16,
-          color: isFavorite ? AppColors.valorantRed : Colors.white,
+          color: isFavorite ? colors.primary : colors.onPrimary,
         ),
         label: Text(
           isFavorite ? 'QUITAR DE FAVORITOS' : 'AGREGAR A FAVORITOS',
         ),
         style: ElevatedButton.styleFrom(
-          backgroundColor: isFavorite
-              ? AppColors.raisedSurface
-              : AppColors.valorantRed,
-          foregroundColor: isFavorite ? AppColors.lightText : Colors.white,
+          backgroundColor:
+              isFavorite ? colors.surfaceContainerHigh : colors.primary,
+          foregroundColor: isFavorite ? colors.onSurface : colors.onPrimary,
           side: isFavorite
-              ? const BorderSide(color: AppColors.valorantRed)
+              ? BorderSide(color: colors.primary)
               : BorderSide.none,
           padding: const EdgeInsets.symmetric(vertical: 13),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),

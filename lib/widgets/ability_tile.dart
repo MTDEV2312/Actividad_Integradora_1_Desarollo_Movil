@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:valorant_dex/models/agent_ability.dart';
-import 'package:valorant_dex/utils/app_theme.dart';
 import 'package:valorant_dex/utils/valorant_rich_text.dart';
 
 /// Tarjeta reutilizable que muestra la tecla, ícono, nombre y descripción de una habilidad.
@@ -11,16 +10,24 @@ class AbilityTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     final slotKey = _resolveSlotKey();
     final iconUrl = ability.displayIcon?.trim();
     final hasIcon = iconUrl != null && iconUrl.isNotEmpty;
     final description = ability.description.trim();
+    final descriptionStyle = TextStyle(
+      fontFamily: 'Inter',
+      fontWeight: FontWeight.w400,
+      fontSize: 11,
+      height: 1.4,
+      color: colors.onSurfaceVariant,
+    );
 
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(11),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: colors.surface,
         borderRadius: BorderRadius.circular(7),
       ),
       child: Row(
@@ -30,7 +37,7 @@ class AbilityTile extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: AppColors.raisedSurface,
+              color: colors.surfaceContainerHigh,
               borderRadius: BorderRadius.circular(6),
             ),
             clipBehavior: Clip.antiAlias,
@@ -38,9 +45,9 @@ class AbilityTile extends StatelessWidget {
                 ? Image.network(
                     iconUrl,
                     fit: BoxFit.contain,
-                    errorBuilder: (_, _, _) => _buildSlotBadge(slotKey),
+                    errorBuilder: (_, _, _) => _buildSlotBadge(slotKey, colors),
                   )
-                : _buildSlotBadge(slotKey),
+                : _buildSlotBadge(slotKey, colors),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -51,11 +58,11 @@ class AbilityTile extends StatelessWidget {
                   children: [
                     Text(
                       slotKey,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'Inter',
                         fontWeight: FontWeight.w600,
                         fontSize: 11,
-                        color: AppColors.valorantRed,
+                        color: colors.primary,
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -64,11 +71,11 @@ class AbilityTile extends StatelessWidget {
                         ability.displayName.toUpperCase(),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: 'Inter',
                           fontWeight: FontWeight.w600,
                           fontSize: 11,
-                          color: AppColors.lightText,
+                          color: colors.onSurface,
                         ),
                       ),
                     ),
@@ -78,10 +85,11 @@ class AbilityTile extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text.rich(
                     TextSpan(
-                      style: _descriptionStyle,
+                      style: descriptionStyle,
                       children: parseValorantRichText(
                         description,
-                        baseStyle: _descriptionStyle,
+                        baseStyle: descriptionStyle,
+                        whiteBoldColor: colors.onSurface,
                       ),
                     ),
                   ),
@@ -93,14 +101,6 @@ class AbilityTile extends StatelessWidget {
       ),
     );
   }
-
-  static const TextStyle _descriptionStyle = TextStyle(
-    fontFamily: 'Inter',
-    fontWeight: FontWeight.w400,
-    fontSize: 11,
-    height: 1.4,
-    color: AppColors.mutedText,
-  );
 
   String _resolveSlotKey() {
     switch (ability.slot) {
@@ -120,15 +120,15 @@ class AbilityTile extends StatelessWidget {
     }
   }
 
-  Widget _buildSlotBadge(String slotKey) {
+  Widget _buildSlotBadge(String slotKey, ColorScheme colors) {
     return Center(
       child: Text(
         slotKey,
-        style: const TextStyle(
+        style: TextStyle(
           fontFamily: 'BarlowCondensed',
           fontWeight: FontWeight.w700,
           fontSize: 16,
-          color: AppColors.valorantRed,
+          color: colors.primary,
         ),
       ),
     );

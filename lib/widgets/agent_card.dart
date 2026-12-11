@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:valorant_dex/models/agent.dart';
-import 'package:valorant_dex/utils/app_theme.dart';
 
 /// Tarjeta reutilizable que muestra el retrato, nombre y rol de un agente.
 class AgentCard extends StatelessWidget {
@@ -11,11 +10,12 @@ class AgentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     final imageUrl = _resolveImageUrl();
     final roleLabel = _resolveRoleLabel();
 
     return Material(
-      color: AppColors.surface,
+      color: colors.surface,
       borderRadius: BorderRadius.circular(9),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -29,7 +29,7 @@ class AgentCard extends StatelessWidget {
             child: Container(
               width: double.infinity,
               decoration: BoxDecoration(
-                color: AppColors.raisedSurface,
+                color: colors.surfaceContainerHigh,
                 borderRadius: BorderRadius.circular(6),
               ),
               clipBehavior: Clip.antiAlias,
@@ -37,9 +37,9 @@ class AgentCard extends StatelessWidget {
                   ? Image.network(
                       imageUrl,
                       fit: BoxFit.contain,
-                      errorBuilder: (_, _, _) => _buildInitialFallback(),
+                      errorBuilder: (_, _, _) => _buildInitialFallback(colors),
                     )
-                  : _buildInitialFallback(),
+                  : _buildInitialFallback(colors),
             ),
           ),
           const SizedBox(height: 6),
@@ -47,11 +47,11 @@ class AgentCard extends StatelessWidget {
             agent.displayName.toUpperCase(),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'BarlowCondensed',
               fontWeight: FontWeight.w700,
               fontSize: 15,
-              color: AppColors.lightText,
+              color: colors.onSurface,
             ),
           ),
           const SizedBox(height: 2),
@@ -59,11 +59,11 @@ class AgentCard extends StatelessWidget {
             roleLabel,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'Inter',
               fontWeight: FontWeight.w600,
               fontSize: 10,
-              color: AppColors.valorantRed,
+              color: colors.primary,
             ),
           ),
         ],
@@ -93,18 +93,18 @@ class AgentCard extends StatelessWidget {
     return 'SIN ROL';
   }
 
-  Widget _buildInitialFallback() {
+  Widget _buildInitialFallback(ColorScheme colors) {
     final initial = agent.displayName.isNotEmpty
         ? agent.displayName[0].toUpperCase()
         : '?';
     return Center(
       child: Text(
         initial,
-        style: const TextStyle(
+        style: TextStyle(
           fontFamily: 'BarlowCondensed',
           fontWeight: FontWeight.w700,
           fontSize: 52,
-          color: AppColors.valorantRed,
+          color: colors.primary,
         ),
       ),
     );

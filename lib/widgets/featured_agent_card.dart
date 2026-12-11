@@ -15,6 +15,7 @@ class FeaturedAgentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     final portraitUrl = _resolvePortraitUrl();
     final roleName = agent.role?.displayName.trim();
     final roleLabel = (roleName != null && roleName.isNotEmpty)
@@ -28,19 +29,19 @@ class FeaturedAgentCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.raisedSurface,
+        color: colors.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'AGENTE DESTACADO',
             style: TextStyle(
               fontFamily: 'Inter',
               fontWeight: FontWeight.w600,
               fontSize: 10,
-              color: AppColors.valorantRed,
+              color: colors.primary,
             ),
           ),
           const SizedBox(height: 10),
@@ -51,7 +52,7 @@ class FeaturedAgentCard extends StatelessWidget {
                 width: 112,
                 height: 142,
                 decoration: BoxDecoration(
-                  color: AppColors.valorantRed,
+                  color: colors.primary,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 clipBehavior: Clip.antiAlias,
@@ -72,11 +73,11 @@ class FeaturedAgentCard extends StatelessWidget {
                       agent.displayName.toUpperCase(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'BarlowCondensed',
                         fontWeight: FontWeight.w700,
                         fontSize: 28,
-                        color: AppColors.lightText,
+                        color: colors.onSurface,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -84,11 +85,11 @@ class FeaturedAgentCard extends StatelessWidget {
                       roleLabel,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'Inter',
                         fontWeight: FontWeight.w600,
                         fontSize: 11,
-                        color: AppColors.valorantRed,
+                        color: colors.primary,
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -96,12 +97,12 @@ class FeaturedAgentCard extends StatelessWidget {
                       description,
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'Inter',
                         fontWeight: FontWeight.w400,
                         fontSize: 11,
                         height: 1.35,
-                        color: AppColors.mutedText,
+                        color: colors.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -113,8 +114,8 @@ class FeaturedAgentCard extends StatelessWidget {
           ElevatedButton(
             onPressed: onTap,
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.valorantRed,
-              foregroundColor: Colors.white,
+              backgroundColor: colors.primary,
+              foregroundColor: colors.onPrimary,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,

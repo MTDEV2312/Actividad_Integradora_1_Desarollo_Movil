@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:valorant_dex/providers/agents_provider.dart';
 import 'package:valorant_dex/providers/favorites_provider.dart';
+import 'package:valorant_dex/providers/theme_provider.dart';
 import 'package:valorant_dex/screens/main_shell_screen.dart';
 import 'package:valorant_dex/services/valorant_api_service.dart';
 import 'package:valorant_dex/utils/app_theme.dart';
@@ -26,12 +27,21 @@ class ValorantDexApp extends StatelessWidget {
         ChangeNotifierProvider<FavoritesProvider>(
           create: (_) => FavoritesProvider()..loadFavorites(),
         ),
+        ChangeNotifierProvider<ThemeProvider>(
+          create: (_) => ThemeProvider()..loadTheme(),
+        ),
       ],
-      child: MaterialApp(
-        title: 'ValorantDex',
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.darkTheme,
-        home: const MainShellScreen(),
+      child: Consumer<ThemeProvider>(
+        builder: (context, themeProvider, _) {
+          return MaterialApp(
+            title: 'ValorantDex',
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.lightTheme,
+            darkTheme: AppTheme.darkTheme,
+            themeMode: themeProvider.themeMode,
+            home: const MainShellScreen(),
+          );
+        },
       ),
     );
   }

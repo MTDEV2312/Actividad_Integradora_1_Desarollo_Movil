@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:valorant_dex/models/agent.dart';
 import 'package:valorant_dex/providers/favorites_provider.dart';
-import 'package:valorant_dex/utils/app_theme.dart';
 import 'package:valorant_dex/widgets/ability_tile.dart';
 import 'package:valorant_dex/widgets/favorite_toggle_button.dart';
 
@@ -14,6 +13,7 @@ class AgentDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     final favorites = _maybeFavorites(context);
     final isFavorite = favorites?.isFavorite(agent.uuid) ?? false;
     final portraitUrl = _resolvePortraitUrl();
@@ -35,24 +35,24 @@ class AgentDetailScreen extends StatelessWidget {
                   InkWell(
                     onTap: () => Navigator.of(context).maybePop(),
                     borderRadius: BorderRadius.circular(6),
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 4),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(
                             Icons.arrow_back,
                             size: 16,
-                            color: AppColors.mutedText,
+                            color: colors.onSurfaceVariant,
                           ),
-                          SizedBox(width: 6),
+                          const SizedBox(width: 6),
                           Text(
                             'VOLVER',
                             style: TextStyle(
                               fontFamily: 'Inter',
                               fontWeight: FontWeight.w600,
                               fontSize: 11,
-                              color: AppColors.mutedText,
+                              color: colors.onSurfaceVariant,
                             ),
                           ),
                         ],
@@ -67,7 +67,7 @@ class AgentDetailScreen extends StatelessWidget {
                           : 'Agregar a favoritos',
                       icon: Icon(
                         isFavorite ? Icons.favorite : Icons.favorite_border,
-                        color: AppColors.valorantRed,
+                        color: colors.primary,
                         size: 24,
                       ),
                     ),
@@ -78,7 +78,7 @@ class AgentDetailScreen extends StatelessWidget {
                 width: double.infinity,
                 height: 246,
                 decoration: BoxDecoration(
-                  color: AppColors.raisedSurface,
+                  color: colors.surfaceContainerHigh,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 clipBehavior: Clip.antiAlias,
@@ -86,60 +86,61 @@ class AgentDetailScreen extends StatelessWidget {
                     ? Image.network(
                         portraitUrl,
                         fit: BoxFit.contain,
-                        errorBuilder: (_, _, _) => _buildPortraitFallback(),
+                        errorBuilder: (_, _, _) =>
+                            _buildPortraitFallback(colors),
                       )
-                    : _buildPortraitFallback(),
+                    : _buildPortraitFallback(colors),
               ),
               const SizedBox(height: 16),
               Text(
                 agent.displayName.toUpperCase(),
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'BarlowCondensed',
                   fontWeight: FontWeight.w700,
                   fontSize: 34,
-                  color: AppColors.lightText,
+                  color: colors.onSurface,
                 ),
               ),
               const SizedBox(height: 4),
               Text(
                 roleLabel,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Inter',
                   fontWeight: FontWeight.w600,
                   fontSize: 10,
-                  color: AppColors.valorantRed,
+                  color: colors.primary,
                 ),
               ),
               const SizedBox(height: 14),
               Text(
                 description,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Inter',
                   fontWeight: FontWeight.w400,
                   fontSize: 12,
                   height: 1.45,
-                  color: AppColors.mutedText,
+                  color: colors.onSurfaceVariant,
                 ),
               ),
               const SizedBox(height: 18),
-              const Text(
+              Text(
                 'HABILIDADES',
                 style: TextStyle(
                   fontFamily: 'BarlowCondensed',
                   fontWeight: FontWeight.w700,
                   fontSize: 14,
-                  color: AppColors.lightText,
+                  color: colors.onSurface,
                 ),
               ),
               const SizedBox(height: 10),
               if (agent.abilities.isEmpty)
-                const Text(
+                Text(
                   'Sin habilidades registradas.',
                   style: TextStyle(
                     fontFamily: 'Inter',
                     fontWeight: FontWeight.w400,
                     fontSize: 12,
-                    color: AppColors.mutedText,
+                    color: colors.onSurfaceVariant,
                   ),
                 )
               else
@@ -189,28 +190,28 @@ class AgentDetailScreen extends StatelessWidget {
     return 'SIN ROL';
   }
 
-  Widget _buildPortraitFallback() {
+  Widget _buildPortraitFallback(ColorScheme colors) {
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text(
+          Text(
             'IMAGEN DEL AGENTE',
             style: TextStyle(
               fontFamily: 'Inter',
               fontWeight: FontWeight.w600,
               fontSize: 10,
-              color: AppColors.mutedText,
+              color: colors.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: 4),
           Text(
             agent.displayName.toUpperCase(),
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'BarlowCondensed',
               fontWeight: FontWeight.w700,
               fontSize: 56,
-              color: AppColors.valorantRed,
+              color: colors.primary,
             ),
           ),
         ],

@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 import 'package:valorant_dex/models/agent.dart';
 import 'package:valorant_dex/providers/agents_provider.dart';
 import 'package:valorant_dex/screens/agent_detail_screen.dart';
-import 'package:valorant_dex/utils/app_theme.dart';
 import 'package:valorant_dex/widgets/featured_agent_card.dart';
 import 'package:valorant_dex/widgets/home_section_cards.dart';
 import 'package:valorant_dex/widgets/state_feedback_card.dart';
@@ -22,6 +21,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<AgentsProvider>();
+    final colors = Theme.of(context).colorScheme;
     final featuredAgent = _pickFeaturedAgent(provider.agents);
     final popularAgents = _pickPopularAgents(provider.agents, featuredAgent);
 
@@ -32,33 +32,33 @@ class HomeScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'VALORANTDEX',
                 style: TextStyle(
                   fontFamily: 'BarlowCondensed',
                   fontWeight: FontWeight.w700,
                   fontSize: 14,
-                  color: AppColors.lightText,
+                  color: colors.onSurface,
                 ),
               ),
               const SizedBox(height: 5),
-              const Text(
+              Text(
                 'TU GUÍA DE AGENTES',
                 style: TextStyle(
                   fontFamily: 'BarlowCondensed',
                   fontWeight: FontWeight.w700,
                   fontSize: 30,
-                  color: AppColors.lightText,
+                  color: colors.onSurface,
                 ),
               ),
               const SizedBox(height: 5),
-              const Text(
+              Text(
                 'Explora el protocolo. Encuentra tu próximo main.',
                 style: TextStyle(
                   fontFamily: 'Inter',
                   fontWeight: FontWeight.w400,
                   fontSize: 12,
-                  color: AppColors.mutedText,
+                  color: colors.onSurfaceVariant,
                 ),
               ),
               const SizedBox(height: 16),
@@ -106,13 +106,13 @@ class HomeScreen extends StatelessWidget {
               ),
               if (popularAgents.isNotEmpty) ...[
                 const SizedBox(height: 18),
-                const Text(
+                Text(
                   'AGENTES POPULARES',
                   style: TextStyle(
                     fontFamily: 'BarlowCondensed',
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
-                    color: AppColors.lightText,
+                    color: colors.onSurface,
                   ),
                 ),
                 const SizedBox(height: 10),

@@ -2,9 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:valorant_dex/screens/catalog_screen.dart';
 import 'package:valorant_dex/screens/favorites_screen.dart';
 import 'package:valorant_dex/screens/home_screen.dart';
+import 'package:valorant_dex/screens/settings_screen.dart';
 import 'package:valorant_dex/widgets/tactical_bottom_nav.dart';
 
-/// Contenedor principal con navegación inferior entre Inicio, Agentes y Favoritos.
+/// Contenedor principal con navegación inferior entre Inicio, Agentes, Favoritos y Ajustes.
 class MainShellScreen extends StatefulWidget {
   const MainShellScreen({super.key});
 
@@ -36,6 +37,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
           ),
           const CatalogScreen(),
           const FavoritesScreen(),
+          const SettingsScreen(),
         ],
       ),
       bottomNavigationBar: TacticalBottomNav(
