@@ -200,7 +200,7 @@ valorant_dex/
 │       ├── role_filter_bar.dart     # Barra horizontal de filtros por rol táctico
 │       ├── state_feedback_card.dart # Estados visuales de carga, error/reintento y vacío
 │       └── tactical_bottom_nav.dart # Barra inferior de 4 pestañas
-└── test/                           # 14 archivos de prueba (32 tests unitarios y de widgets)
+└── test/                           # 15 archivos de prueba (35 tests unitarios y de widgets)
     ├── models/
     ├── providers/
     ├── screens/
@@ -242,7 +242,7 @@ valorant_dex/
 
 ### Verificación y pruebas automatizadas
 
-- Ejecutar toda la suite de pruebas (32 pruebas unitarias y de widgets):
+- Ejecutar toda la suite de pruebas (35 pruebas unitarias y de widgets):
   ```bash
   flutter test
   ```
@@ -322,7 +322,7 @@ La arquitectura del tema se dividió en componentes con responsabilidad única:
 | Colaborador (GitHub) | Pull Request | Cambios realizados |
 | --- | --- | --- |
 | [DRomero002](https://github.com/DRomero002) | | |
-| [eduargomez1289-ui](https://github.com/eduargomez1289-ui) | | |
+| [eduargomez1289-ui](https://github.com/eduargomez1289-ui) | [#3](https://github.com/MTDEV2312/Actividad_Integradora_1_Desarollo_Movil/pull/3) | Mejoras de accesibilidad: etiquetas `Semantics` en `AgentCard`, `FavoriteToggleButton`, `RoleFilterBar` y `TacticalBottomNav`; altura táctil mínima de 48 px y `Tooltip` en el botón de favoritos; mayor legibilidad en filtros y barra inferior; y 3 pruebas de accesibilidad en `test/widgets/accessibility_test.dart`. |
 | [mmalesecotec](https://github.com/mmalesecotec) | | |
 
 
