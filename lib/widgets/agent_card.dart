@@ -8,66 +8,73 @@ class AgentCard extends StatelessWidget {
   final Agent agent;
   final VoidCallback? onTap;
 
-  @override
+ @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final imageUrl = _resolveImageUrl();
     final roleLabel = _resolveRoleLabel();
 
-    return Material(
-      color: colors.surface,
-      borderRadius: BorderRadius.circular(9),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(8),
-          child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: colors.surfaceContainerHigh,
-                borderRadius: BorderRadius.circular(6),
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: imageUrl != null
-                  ? Image.network(
-                      imageUrl,
-                      fit: BoxFit.contain,
-                      errorBuilder: (_, _, _) => _buildInitialFallback(colors),
-                    )
-                  : _buildInitialFallback(colors),
+    return Semantics(
+      button: onTap != null,
+      label: 'Agente ${agent.displayName}, rol $roleLabel',
+      hint: onTap != null ? 'Toca para ver detalles del agente' : null,
+      child: Material(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(9),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Container(
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: colors.surfaceContainerHigh,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    child: imageUrl != null
+                        ? Image.network(
+                            imageUrl,
+                            fit: BoxFit.contain,
+                            semanticLabel: 'Retrato de ${agent.displayName}',
+                            errorBuilder: (context, error, stackTrace) =>
+                                _buildInitialFallback(colors),
+                          )
+                        : _buildInitialFallback(colors),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  agent.displayName.toUpperCase(),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: 'BarlowCondensed',
+                    fontWeight: FontWeight.w700,
+                    fontSize: 15,
+                    color: colors.onSurface,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  roleLabel,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: 'Inter',
+                    fontWeight: FontWeight.w600,
+                    fontSize: 10,
+                    color: colors.primary,
+                  ),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 6),
-          Text(
-            agent.displayName.toUpperCase(),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontFamily: 'BarlowCondensed',
-              fontWeight: FontWeight.w700,
-              fontSize: 15,
-              color: colors.onSurface,
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            roleLabel,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontFamily: 'Inter',
-              fontWeight: FontWeight.w600,
-              fontSize: 10,
-              color: colors.primary,
-            ),
-          ),
-        ],
-      ),
         ),
       ),
     );

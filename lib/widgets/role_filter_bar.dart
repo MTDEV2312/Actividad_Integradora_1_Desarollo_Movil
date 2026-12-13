@@ -39,21 +39,26 @@ class RoleFilterBar extends StatelessWidget {
 
   Widget _buildChip(String role, ColorScheme colors) {
     final isSelected = selectedRole == role;
-    return Material(
-      color: isSelected ? colors.primary : colors.surface,
-      borderRadius: BorderRadius.circular(5),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => onSelected(role),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-          child: Text(
-            role,
-            style: TextStyle(
-              fontFamily: 'Inter',
-              fontWeight: FontWeight.w600,
-              fontSize: 10,
-              color: isSelected ? colors.onPrimary : colors.onSurfaceVariant,
+    return Semantics(
+      button: true,
+      selected: isSelected,
+      label: 'Filtrar por rol $role',
+      child: Material(
+        color: isSelected ? colors.primary : colors.surface,
+        borderRadius: BorderRadius.circular(5),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => onSelected(role),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            child: Text(
+              role,
+              style: TextStyle(
+                fontFamily: 'Inter',
+                fontWeight: FontWeight.w600,
+                fontSize: 11,
+                color: isSelected ? colors.onPrimary : colors.onSurfaceVariant,
+              ),
             ),
           ),
         ),
