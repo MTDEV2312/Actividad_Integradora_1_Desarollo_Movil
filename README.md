@@ -63,8 +63,7 @@ Espacios reservados para las capturas de las pantallas principales (**Inicio**, 
 
 | Inicio | Agentes | Detalle |
 | :---: | :---: | :---: |
-| *Espacio reservado para captura de pantalla — Inicio* | *Espacio reservado para captura de pantalla — Agentes* | *Espacio reservado para captura de pantalla — Detalle* |
-| <!-- `![Pantalla de Inicio](docs/screenshots/inicio.png)` --> | <!-- `![Pantalla de Agentes](docs/screenshots/agentes.png)` --> | <!-- `![Pantalla de Detalle](docs/screenshots/detalle.png)` --> |
+| <img width="397" height="837" alt="Pantalla_Inicio" src="https://github.com/user-attachments/assets/db4e6aca-8870-400c-9f26-ca1e698c637d" />| <img width="400" height="837" alt="Pantalla_Agentes" src="https://github.com/user-attachments/assets/85133771-cf17-4233-81ae-8fd4fc307afa" />| <img width="405" height="847" alt="Pantalla_Detalles" src="https://github.com/user-attachments/assets/6dda9c4f-54a1-4663-8ea3-9de414035570" />|
 
 
 ## 3. Funcionalidades
